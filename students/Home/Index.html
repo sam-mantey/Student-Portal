@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en" data-layout="vertical" data-topbar="light" data-sidebar="light" data-sidebar-size="lg"
+    data-sidebar-image="none" data-preloader="disable">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Home | KNUST Student Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="/students/assets/images/favicon.png">
+
+    <!-- Layout config Js -->
+    <link href="/students/assets/css/style.css" rel="stylesheet" type="text/css">
+
+    <!-- Bootstrap Css -->
+    <link href="/students/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <!-- Icons Css -->
+    <link href="/students/assets/css/icons.min.css" rel="stylesheet" type="text/css">
+    <!-- App Css-->
+    <link href="/students/assets/css/app.min.css" rel="stylesheet" type="text/css">
+    <!-- Custom Css-->
+    <link href="/students/assets/css/style.css" rel="stylesheet" type="text/css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        crossorigin="anonymous">
+
+    <link href="/students/css/site.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --knust-green: #00816a;
+            --knust-light-green: #dcfce7;
+            --knust-banner-border: #86efac;
+        }
+
+        .overviewcard {
+            border: 1px solid #e9ebec;
+            border-radius: .75rem;
+            transition: all .3s ease-in-out;
+            height: 100%;
+            cursor: pointer;
+            text-decoration: none !important;
+        }
+
+        .overviewcard:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .overviewcard-title {
+            color: var(--knust-green);
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .overviewcard-subtitle {
+            color: #878a99;
+            font-size: 13px;
+        }
+
+        .avatar-sm {
+            height: 3rem;
+            width: 3rem;
+        }
+
+        .nav-link i img {
+            width: 20px;
+            margin-right: 10px;
+        }
+
+        .graduateBanner {
+            background-color: var(--knust-light-green);
+            border: 1px solid var(--knust-banner-border);
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .graduateBannerText {
+            color: #1a1a1b;
+            font-weight: bold;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .graduateBanner .btn-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 10px;
+        }
+
+        .app-menu.navbar-menu {
+            background-color: #ffffff !important;
+            border-right: 1px solid #e9ebec !important;
+        }
+
+        .navbar-brand-box {
+            background-color: #004d3d !important;
+            display: flex;
+            align-items: center;
+            padding: 0 1.3rem;
+            height: 70px;
+            width: 250px;
+            transition: all 0.3s;
+        }
+
+        [data-sidebar-size="sm"] .navbar-brand-box {
+            width: 70px;
+        }
+
+        [data-sidebar-size="sm"] .logo-lg-text {
+            display: none;
+        }
+
+        .logo-lg-text {
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            margin-left: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .navbar-nav .nav-item .nav-link {
+            color: #6d7080 !important;
+            font-weight: 500 !important;
+        }
+
+        .navbar-nav .nav-item .nav-link:hover {
+            color: #004d3d !important;
+        }
+
+        .navbar-nav .nav-item .nav-link i {
+            color: #6d7080 !important;
+        }
+
+        .navbar-nav .nav-item .nav-link.active {
+            color: #004d3d !important;
+            background-color: #dcfce7 !important;
+            font-weight: 600 !important;
+        }
+
+        .navbar-nav .nav-item .nav-link.active i,
+        .navbar-nav .nav-item .nav-link.active i img {
+            filter: brightness(0) saturate(100%) invert(18%) sepia(38%) house-dark(49deg) saturate(3821%) hue-rotate(151deg) brightness(92%) contrast(101%);
+        }
+
+        .navbar-nav .nav-item .nav-link.active::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: #00816a;
+        }
+
+        .menu-title {
+            color: #919da9 !important;
+            text-transform: uppercase !important;
+            font-size: 11px !important;
+            letter-spacing: .05em !important;
+            font-weight: 700 !important;
+            padding: 12px 20px !important;
+        }
+
+        /* Fix Collapsed Sidebar Hover Bug */
+        [data-sidebar-size="sm"] .navbar-menu .navbar-nav .nav-item:hover>.nav-link {
+            background-color: #f3f6f9 !important;
+            color: #004d3d !important;
+        }
+
+        [data-sidebar-size="sm"] .navbar-menu .navbar-nav .nav-item:hover>.menu-dropdown,
+        [data-sidebar-size="sm"] .navbar-menu .navbar-nav .nav-link span {
+            background-color: #ffffff !important;
+            box-shadow: 0 5px 10px rgba(30, 32, 37, 0.12);
+            border: 1px solid #e9ebec;
+            color: #004d3d !important;
+            left: 70px !important;
+        }
+
+        /* Essential for dark to light transition bugs */
+        [data-sidebar-size="sm"] .navbar-menu .navbar-nav .nav-link::after {
+            display: none !important;
+        }
+
+        [data-sidebar-size="sm"] .navbar-menu .navbar-nav .nav-link:hover span {
+            display: block !important;
+            position: absolute;
+            top: 0;
+            padding: 12px 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="layout-wrapper">
+
+        <header id="page-topbar">
+            <div class="layout-width">
+                <div class="navbar-header">
+                    <div class="d-flex">
+                        <button type="button"
+                            class="btn btn-sm px-3 fs-16 header-item vertical-menu-btn topnav-hamburger"
+                            id="topnav-hamburger-icon">
+                            <span class="hamburger-icon"><span></span><span></span><span></span></span>
+                        </button>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                        <div class="dropdown ms-sm-3 header-item topbar-user">
+                            <button type="button" class="btn" id="page-header-user-dropdown" data-bs-toggle="dropdown"
+                                aria-haspopup="true" aria-expanded="false">
+                                <span class="d-flex align-items-center">
+                                    <div
+                                        class="rounded-circle header-profile-user d-flex align-items-center justify-content-center bg-soft-success text-success fs-18">
+                                        <i class="ri-user-line"></i>
+                                    </div>
+                                    <span class="text-start ms-xl-2">
+                                        <span class="d-none d-xl-inline-block ms-1 fw-medium user-name-text"
+                                            id="header-user-name">Samuel Mantey</span>
+                                    </span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-menu navbar-menu">
+            <div class="navbar-brand-box">
+                <a href="/" class="logo logo-light d-flex align-items-center">
+                    <span class="logo-sm">
+                        <img src="/students/assets/images/logo-sm.png" alt="" height="22">
+                    </span>
+                    <span class="logo-lg d-flex align-items-center">
+                        <img src="/students/assets/images/logo-light.png" alt="" height="30">
+                        <span class="logo-lg-text">KNUST Student Portal</span>
+                    </span>
+                </a>
+            </div>
+
+            <div id="scrollbar">
+                <div class="container-fluid">
+                    <ul class="navbar-nav" id="navbar-nav">
+                        <li class="menu-title"><span data-key="t-menu">Navigation</span></li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link active" href="/students/Home/Index">
+                                <i><img src="/students/img/custom-icons/ic_round-dashboard.png"></i> <span
+                                    data-key="t-dashboards">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="#">
+                                <i><img src="/students/img/custom-icons/healthicons_fingerprint.png"></i> <span>Status
+                                    Checker</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="#">
+                                <i><img src="/students/img/custom-icons/ooui_user-avatar.png"></i> <span>Course
+                                    Registration</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="#">
+                                <i><img src="/students/img/custom-icons/material-symbols_edit-document-rounded.png"></i>
+                                <span>Registration Slip</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="#">
+                                <i><img src="/students/img/custom-icons/ic_round-screen-search-desktop.png"></i>
+                                <span>Check Results</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="#">
+                                <i><img src="/students/img/custom-icons/fluent_payment-20-filled.png"></i> <span>Bill
+                                    and Payments</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="javascript:void(0)" id="logout-link">
+                                <i class="ri-logout-box-line"></i> <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <div class="graduateBanner">
+                        <button type="button" class="btn-close" aria-label="Close"></button>
+                        <div class="graduateBannerText" id="graduate-banner-text">
+                            Congratulations! You have successfully completed your program of study, Bachelor of Science
+                            (COMPUTER SCIENCE). and your graduation was effective on 11/1/2025 12:00:00 AM <br>
+                            Click <a href="#" class="text-primary text-decoration-underline">here</a> to view details.
+                        </div>
+                    </div>
+
+                    <div class="row" id="dashboard-grid">
+                        <!-- Cards will be populated here -->
+                    </div>
+
+                </div>
+            </div>
+
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <script>document.write(new Date().getFullYear())</script> © KNUST.
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-sm-end d-none d-sm-block">
+                                Design & Develop by UITS
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="/students/lib/jquery/dist/jquery.js"></script>
+    <script src="/students/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module">
+        import { getCurrentUser, logout } from '/auth.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = getCurrentUser();
+
+            if (!user) {
+                window.location.href = '/';
+                return;
+            }
+
+            // Personalize Header
+            const headerName = document.getElementById('header-user-name');
+            if (headerName) headerName.textContent = user.fullName;
+
+            // Personalize Banner
+            const bannerText = document.getElementById('graduate-banner-text');
+            if (bannerText) {
+                bannerText.innerHTML = `
+                    Congratulations! You have successfully completed your program of study, ${user.program}. and your graduation was effective on 11/1/2025 12:00:00 AM <br>
+                    Click <a href="#" class="text-primary text-decoration-underline">here</a> to view details.
+                `;
+            }
+
+            // Logout Logic
+            const logoutLink = document.getElementById('logout-link');
+            if (logoutLink) {
+                logoutLink.addEventListener('click', () => {
+                    logout();
+                    window.location.href = '/';
+                });
+            }
+        });
+
+        // Sidebar Toggle Logic
+        document.getElementById('topnav-hamburger-icon').addEventListener('click', function () {
+            const html = document.documentElement;
+            const currentSize = html.getAttribute('data-sidebar-size');
+            if (currentSize === 'sm') {
+                html.setAttribute('data-sidebar-size', 'lg');
+            } else {
+                html.setAttribute('data-sidebar-size', 'sm');
+            }
+        });
+
+        const cardsData = [
+            {
+                "title": "Status Checker",
+                "subtitle": "Discover your academic standing for the current academic year.",
+                "icon": "/students/img/custom-icons/Biometric Identification.png",
+                "href": "#"
+            },
+            {
+                "title": "Course Registration",
+                "subtitle": "Register for semester and elective courses with our course registration module.",
+                "icon": "/students/img/custom-icons/courseregistration.png",
+                "href": "#"
+            },
+            {
+                "title": "Registration Slip",
+                "subtitle": "A summary of course registration details for students to view and download.",
+                "icon": "/students/img/custom-icons/registrationslip.png",
+                "href": "#"
+            },
+            {
+                "title": "Check Results",
+                "subtitle": "Check Results module displays exam scores, trails and grade reports for students.",
+                "icon": "/students/img/custom-icons/Vector.png",
+                "href": "#"
+            },
+            {
+                "title": "Assess Lecturer",
+                "subtitle": "Provide feedback and rating on lecturers to improve teaching quality.",
+                "icon": "/students/img/custom-icons/Appraisal.png",
+                "href": "#"
+            },
+            {
+                "title": "Bill and Payments",
+                "subtitle": "Manage payments and view bills conveniently.",
+                "icon": "/students/img/custom-icons/Payment.png",
+                "href": "#"
+            },
+            {
+                "title": "Option Change",
+                "subtitle": "Module for modifying academic preferences and settings.",
+                "icon": "/students/img/custom-icons/Change.png",
+                "href": "#"
+            },
+            {
+                "title": "Virtual Classroom",
+                "subtitle": "Online platform for live interactive teaching with video, audio, chat and screen sharing.",
+                "icon": "/students/img/custom-icons/Online Class.png",
+                "href": "#"
+            },
+            {
+                "title": "Graduation",
+                "subtitle": "Graduation module helps students track and fulfill graduation requirements.",
+                "icon": "/students/img/custom-icons/Graduation Cap.png",
+                "href": "#"
+            }
+        ];
+
+        const grid = document.getElementById('dashboard-grid');
+        cardsData.forEach(card => {
+            const col = document.createElement('div');
+            col.className = 'col-xl-3 col-md-6 mb-4';
+            col.innerHTML = `
+                <a class="card overviewcard" href="${card.href}">
+                    <div class="card-body">
+                        <div class="avatar-sm flex-shrink-0 mb-3">
+                            <img src="${card.icon}" alt="${card.title}" class="img-fluid">
+                        </div>
+                        <h5 class="overviewcard-title mb-2">${card.title}</h5>
+                        <p class="overviewcard-subtitle mb-0">${card.subtitle}</p>
+                    </div>
+                </a>
+            `;
+            grid.appendChild(col);
+        });
+    </script>
+</body>
+
+</html>

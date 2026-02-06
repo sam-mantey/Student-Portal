@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-layout="vertical" data-topbar="light" data-sidebar="dark" data-sidebar-size="sm-hover">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Login | KNUST Student Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="/students/assets/images/favicon.png">
+
+    <!-- Layout config Js -->
+    <link href="/students/assets/css/style.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Css -->
+    <link href="/students/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="/students/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="/students/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+    <!-- Custom Css-->
+    <link href="/students/assets/css/style.css" rel="stylesheet" type="text/css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css" rel="stylesheet">
+
+    <link href="/students/css/site.css" rel="stylesheet" />
+    <style>
+        .validation-summary-errors ul {
+            list-style-type: none;
+        }
+
+        .auth-login-bg {
+            background-color: #d8efdf;
+            /* Original Light Green */
+        }
+
+        .gentxtcolor {
+            color: #00813d !important;
+        }
+
+        .infotext {
+            color: #7b1113;
+            /* Original Dark Red */
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .subtext {
+            color: #111;
+            font-weight: 500;
+        }
+
+        .aim-logo {
+            width: 350px;
+            /* Made it much larger to match original */
+            height: auto;
+            margin: 0 auto;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-page-wrapper auth-bg-cover py-5 d-flex justify-content-center align-items-center min-vh-100">
+        <div class="bg-overlay"></div>
+        <div class="auth-page-content overflow-hidden pt-lg-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card overflow-hidden">
+                            <div class="row g-0">
+                                <div class="col-lg-6">
+                                    <div class="p-lg-5 p-4 auth-login-bg h-100">
+                                        <div
+                                            class="justify-content-md-center position-relative h-100 d-flex flex-column">
+                                            <div class="mb-4">
+                                                <a href="/" class="d-block">
+                                                    <img class="aim-logo" src="/students/assets/images/aim.png" alt="">
+                                                </a>
+                                                <div class="mt-4 text-center infotext">Academic Info Manager</div>
+                                                <div class="mt-4 text-center">
+                                                    <p style="font-size: 16px;" class="mb-2 subtext">
+                                                        You can also access the Student Portal on your mobile phone.
+                                                    </p>
+                                                    <a href="#" id="storeLink" target="_blank"
+                                                        class="fw-bold gentxtcolor text-decoration-underline">
+                                                        Download App
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="p-lg-5 p-4">
+                                        <div class="text-center">
+                                            <div class="mb-4">
+                                                <a href="/" class="d-block">
+                                                    <img src="/students/assets/images/logo-light.png" alt=""
+                                                        height="70">
+                                                </a>
+                                            </div>
+                                            <div>
+                                                <h5 class="text-primary gentxtcolor ">Login</h5>
+                                            </div>
+                                        </div>
+
+                                        <div style="width: auto;" class="mt-4">
+                                            <form id="loginForm">
+                                                <div class="mb-3">
+                                                    <label for="username" class="form-label">Username</label>
+                                                    <input type="text" class="form-control" placeholder="eg. username"
+                                                        id="studentUsername">
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label class="form-label" for="password-input">Password</label>
+                                                    <div class="position-relative auth-pass-inputgroup mb-3">
+                                                        <input type="password" class="form-control pe-5 password-input"
+                                                            placeholder="Enter password" id="Password">
+                                                        <button
+                                                            class="btn btn-link position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
+                                                            type="button" id="password-addon">
+                                                            <i class="ri-eye-fill align-middle"></i>
+                                                        </button>
+                                                        <div class="float-end">
+                                                            <a class="gentxtcolor"
+                                                                href="https://apps.knust.edu.gh/students/Account/ForgotPassword">Forgot
+                                                                password?</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label class="form-label" for="studentid-input">Student ID</label>
+                                                    <div class="position-relative auth-pass-inputgroup mb-3">
+                                                        <input type="password" class="form-control pe-5 password-input"
+                                                            placeholder="eg. 00000000" id="StudentId" maxlength="8">
+                                                        <button
+                                                            class="btn btn-link position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
+                                                            type="button" id="password-addon1">
+                                                            <i class="ri-eye-fill align-middle"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                <div style="margin-top: 50px;" class="mt-6">
+                                                    <div id="divAjaxLoader1" class="text-center mb-2"></div>
+                                                    <button id="loginBtnSubmit" class="btn btn-success w-100"
+                                                        type="button">Log In
+                                                    </button>
+                                                </div>
+
+                                                <div class="mt-5 text-center">
+                                                    <p class="mb-0">
+                                                        Having issues accessing your portal? <a target="_blank"
+                                                            href="https://helpdesk.knust.edu.gh/open.php"
+                                                            class=" gentxtcolor fw-semibold text-primary text-decoration-underline">
+                                                            Create a ticket
+                                                        </a>
+                                                    </p>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="text-center gentxtcolor">
+                            <p class="mb-0">
+                                Copyright &copy;
+                                <script>document.write(new Date().getFullYear())</script> Kwame Nkrumah University Of
+                                Science and Technology by UITS
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/students/lib/jquery/dist/jquery.js"></script>
+    <script type="module" src="/main.js"></script>
+</body>
+
+</html>
