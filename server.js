@@ -78,7 +78,7 @@ app.get('/api/health', (req, res) => {
 /**
  * Fallback route to serve index.html for any other requests
  */
-app.get('*', (req, res) => {
+app.get('*path', (req, res) => {
     res.sendFile('index.html', { root: '.' });
 });
 
