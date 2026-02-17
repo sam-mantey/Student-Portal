@@ -13,7 +13,8 @@ app.use(express.json());
 
 // Serve static files (Frontend)
 app.use(express.static('.')); // Serve root files (index.html, main.js, etc.)
-app.use('/students', express.static('public/students')); // Serve assets from public
+app.use('/students', express.static('students')); // Serve JS/HTML from students folder
+app.use('/students', express.static('public/students')); // Serve assets from public students
 
 /**
  * Login Endpoint
@@ -73,6 +74,13 @@ app.post('/api/login', async (req, res) => {
  */
 app.get('/api/health', (req, res) => {
     res.json({ status: 'server is running' });
+});
+
+/**
+ * Routes for the Student Portal
+ */
+app.get('/students/Home/Index', (req, res) => {
+    res.sendFile('students/Home/Index.html', { root: '.' });
 });
 
 /**
