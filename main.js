@@ -32,17 +32,18 @@ document.addEventListener('DOMContentLoaded', () => {
         loginBtn.addEventListener('click', () => {
             const username = document.getElementById('studentUsername').value;
             const studentId = document.getElementById('StudentId').value;
+            const password = document.getElementById('Password').value;
             const loader = document.getElementById('divAjaxLoader1');
 
-            if (!username || !studentId) {
-                alert('Please enter both Username and Student ID');
+            if (!username || !studentId || !password) {
+                alert('Please enter Username, Password and Student ID');
                 return;
             }
 
             if (loader) loader.innerHTML = '<div class="spinner-border text-success" role="status"><span class="visually-hidden">Loading...</span></div>';
 
             // Call real backend API
-            authenticate(username, studentId).then(result => {
+            authenticate(username, studentId, password).then(result => {
                 if (result.success) {
                     window.location.href = '/students/Home/Index';
                 } else {

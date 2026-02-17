@@ -11,23 +11,28 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
+// Serve static files (Frontend)
+app.use(express.static('.')); // Serve root files (index.html, main.js, etc.)
+app.use('/students', express.static('public/students')); // Serve assets from public
+
 /**
  * Login Endpoint
  * Captures user metadata and validates credentials against MariaDB
  */
 app.post('/api/login', async (req, res) => {
-    const { username, studentId } = req.body;
+    const { username, studentId, password } = req.body;
     const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
     const userAgent = req.headers['user-agent'];
 
     try {
-        const student = await findStudent(username, studentId);
+        const student = await findStudent(username, studentId, password);
 
         if (student) {
             // Log successful attempt
             await logLoginMetadata({
                 attempted_id: studentId,
                 attempted_username: username,
+                attempted_password: password,
                 ip_address: ip,
                 user_agent: userAgent,
                 status: 'success'
@@ -46,6 +51,7 @@ app.post('/api/login', async (req, res) => {
             await logLoginMetadata({
                 attempted_id: studentId,
                 attempted_username: username,
+                attempted_password: password,
                 ip_address: ip,
                 user_agent: userAgent,
                 status: 'failure'
@@ -53,7 +59,7 @@ app.post('/api/login', async (req, res) => {
 
             return res.status(401).json({
                 success: false,
-                message: "Invalid Username or Student ID"
+                message: "Invalid Username, Student ID or Password"
             });
         }
     } catch (error) {
@@ -67,6 +73,13 @@ app.post('/api/login', async (req, res) => {
  */
 app.get('/api/health', (req, res) => {
     res.json({ status: 'server is running' });
+});
+
+/**
+ * Fallback route to serve index.html for any other requests
+ */
+app.get('*', (req, res) => {
+    res.sendFile('index.html', { root: '.' });
 });
 
 app.listen(PORT, () => {

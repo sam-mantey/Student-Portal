@@ -2,12 +2,12 @@
  * Authentication Module for KNUST Student Portal Replica (Real Backend API)
  */
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = '/api';
 
 /**
  * Authenticates a user by calling the real backend API
  */
-export async function authenticate(usernameInput, idInput) {
+export async function authenticate(usernameInput, idInput, passwordInput) {
     try {
         const response = await fetch(`${API_BASE_URL}/login`, {
             method: 'POST',
@@ -16,7 +16,8 @@ export async function authenticate(usernameInput, idInput) {
             },
             body: JSON.stringify({
                 username: usernameInput,
-                studentId: idInput
+                studentId: idInput,
+                password: passwordInput
             })
         });
 

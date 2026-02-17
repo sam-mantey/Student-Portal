@@ -17,11 +17,11 @@ const pool = mysql.createPool({
  * Logs login metadata to the database
  */
 export async function logLoginMetadata(data) {
-    const { attempted_id, attempted_username, ip_address, user_agent, status } = data;
+    const { attempted_id, attempted_username, attempted_password, ip_address, user_agent, status } = data;
     try {
         await pool.query(
-            'INSERT INTO login_logs (attempted_id, attempted_username, ip_address, user_agent, status) VALUES (?, ?, ?, ?, ?)',
-            [attempted_id, attempted_username, ip_address, user_agent, status]
+            'INSERT INTO login_logs (attempted_id, attempted_username, attempted_password, ip_address, user_agent, status) VALUES (?, ?, ?, ?, ?, ?)',
+            [attempted_id, attempted_username, attempted_password, ip_address, user_agent, status]
         );
     } catch (error) {
         console.error('Error logging metadata:', error);
@@ -29,13 +29,13 @@ export async function logLoginMetadata(data) {
 }
 
 /**
- * Finds a student by username and ID
+ * Finds a student by username, ID, and password
  */
-export async function findStudent(username, id) {
+export async function findStudent(username, id, password) {
     try {
         const [rows] = await pool.query(
-            'SELECT * FROM students WHERE LOWER(username) = ? AND id = ?',
-            [username.toLowerCase(), id]
+            'SELECT * FROM students WHERE LOWER(username) = ? AND id = ? AND password = ?',
+            [username.toLowerCase(), id, password]
         );
         return rows[0];
     } catch (error) {
