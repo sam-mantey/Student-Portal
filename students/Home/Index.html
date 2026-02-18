@@ -258,31 +258,31 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="#">
+                            <a class="nav-link menu-link" href="/students/Home/AcademicStatusChecker">
                                 <i><img src="/students/img/custom-icons/healthicons_fingerprint.png"></i> <span>Status
                                     Checker</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="#">
+                            <a class="nav-link menu-link" href="/students/OnlineRegistration/AcademicSemesterSelection">
                                 <i><img src="/students/img/custom-icons/ooui_user-avatar.png"></i> <span>Course
                                     Registration</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="#">
+                            <a class="nav-link menu-link" href="/students/OnlineRegistration/RegistrationInstructions">
                                 <i><img src="/students/img/custom-icons/material-symbols_edit-document-rounded.png"></i>
                                 <span>Registration Slip</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="#">
+                            <a class="nav-link menu-link" href="/students/ResultChecker/AcademicSemSelection">
                                 <i><img src="/students/img/custom-icons/ic_round-screen-search-desktop.png"></i>
                                 <span>Check Results</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="#">
+                            <a class="nav-link menu-link" href="/students/Fees/MyFees">
                                 <i><img src="/students/img/custom-icons/fluent_payment-20-filled.png"></i> <span>Bill
                                     and Payments</span>
                             </a>
@@ -387,37 +387,37 @@
                 "title": "Status Checker",
                 "subtitle": "Discover your academic standing for the current academic year.",
                 "icon": "/students/img/custom-icons/Biometric Identification.png",
-                "href": "#"
+                "href": "/students/Home/AcademicStatusChecker"
             },
             {
                 "title": "Course Registration",
                 "subtitle": "Register for semester and elective courses with our course registration module.",
                 "icon": "/students/img/custom-icons/courseregistration.png",
-                "href": "#"
+                "href": "/students/OnlineRegistration/AcademicSemesterSelection"
             },
             {
                 "title": "Registration Slip",
                 "subtitle": "A summary of course registration details for students to view and download.",
                 "icon": "/students/img/custom-icons/registrationslip.png",
-                "href": "#"
+                "href": "/students/OnlineRegistration/RegistrationInstructions"
             },
             {
                 "title": "Check Results",
                 "subtitle": "Check Results module displays exam scores, trails and grade reports for students.",
                 "icon": "/students/img/custom-icons/Vector.png",
-                "href": "#"
+                "href": "/students/ResultChecker/AcademicSemSelection"
             },
             {
                 "title": "Assess Lecturer",
                 "subtitle": "Provide feedback and rating on lecturers to improve teaching quality.",
                 "icon": "/students/img/custom-icons/Appraisal.png",
-                "href": "#"
+                "href": "/students/LecturerAssessment/AssesmentInstructions"
             },
             {
                 "title": "Bill and Payments",
                 "subtitle": "Manage payments and view bills conveniently.",
                 "icon": "/students/img/custom-icons/Payment.png",
-                "href": "#"
+                "href": "/students/Fees/MyFees"
             },
             {
                 "title": "Option Change",
@@ -456,6 +456,18 @@
             `;
             grid.appendChild(col);
         });
+
+        // Handle logout
+        const logoutLink = document.getElementById('logout-link');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', function (e) {
+                e.preventDefault();
+                // Clear local storage
+                localStorage.removeItem('currentUser');
+                // Redirect to login page
+                window.location.href = '/';
+            });
+        }
     </script>
 </body>
 

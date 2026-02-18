@@ -1,0 +1,686 @@
+<!DOCTYPE html><html lang="en" data-layout="vertical" data-topbar="dark" data-layout-style="default" data-sidebar="light" data-sidebar-size="lg" data-sidebar-visibility="show" data-layout-mode="light" data-layout-width="fluid" data-layout-position="fixed" data-preloader="disable"><head>
+    <!-- Font Style -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400" rel="stylesheet">
+    <!-- App favicon -->
+    <meta charset="utf-8">
+<title>Registration Slip | KNUST Student Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- App favicon -->
+<link rel="shortcut icon" href="/students/assets/images/favicon.png">
+
+    
+    <link href="assets/css/style.css" rel="stylesheet" type="text/css">
+    <style>
+      
+
+        .regtext {
+            font-size: 16px;
+            /* line-height: 10fr; */
+            font-weight: 400;
+            text-align: left;
+        }
+
+        .reghead {
+            color: #13c56b !important;
+        }
+
+        .drpcen {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+
+
+    <!-- Layout config Js -->
+<link href="/students/assets/css/style.css" rel="stylesheet" type="text/css">
+
+<!-- Bootstrap Css -->
+<link href="/students/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+<!-- Icons Css -->
+<link href="/students/assets/css/icons.min.css" rel="stylesheet" type="text/css">
+<!-- App Css-->
+<link href="/students/assets/css/app.min.css" rel="stylesheet" type="text/css">
+<!-- Custom Css-->
+<link href="/students/assets/css/style.css" rel="stylesheet" type="text/css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous">
+
+<link href="/students/css/site.css" rel="stylesheet">
+
+    <style>
+
+        .base-timer {
+            position: relative;
+            width: 200px; /* Adjust this value to your desired width */
+            height: 200px; /* Adjust this value to your desired height */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* border-radius: 50%; /* Ensures the container is circular */
+            /*border: 2px solid #000; /* Example border, change as needed */ */
+        }
+
+        .base-timer__label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px; /* Adjust this value to your preferred font size */
+            z-index: 2; /* Ensures the label is above the timer */
+        }
+
+        .base-timer__svg {
+            transform: scaleX(-1);
+        }
+
+        .base-timer__circle {
+            fill: none;
+            stroke: none;
+        }
+
+        .base-timer__path-elapsed {
+            stroke-width: 7px;
+            stroke: grey;
+        }
+
+        .base-timer__path-remaining {
+            stroke-width: 7px;
+            stroke-linecap: round;
+            transform: rotate(90deg);
+            transform-origin: center;
+            transition: 1s linear all;
+            fill-rule: nonzero;
+            stroke: currentColor;
+        }
+
+            .base-timer__path-remaining.green {
+                color: rgb(0, 116, 39);
+            }
+
+            .base-timer__path-remaining.orange {
+                color: orange;
+            }
+
+            .base-timer__path-remaining.red {
+                color: red;
+            }
+
+
+
+    </style>
+
+
+
+    <script type="module">
+        import { getCurrentUser } from '/auth.js';
+        
+        // Check if user is logged in
+        const user = getCurrentUser();
+        if (!user) {
+            window.location.href = '/';
+        }
+    </script>
+    </head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+        <header id="page-topbar">
+            <div class="layout-width">
+                <div class="navbar-header">
+                    <div class="d-flex">
+                        <!-- LOGO -->
+                        <div class="navbar-brand-box horizontal-logo" style=" height: 4.4rem;">
+                            <a class="logo logo-dark" href="/students/Home/Index">
+                                <span class="logo-sm">
+                                    <img src="/students/img/knustlogo.png" alt="" height="22">
+                                </span>
+                                <span class="logo-lg">
+                                    <img src="/students/img/knustlogo.png" alt="" height="17">
+                                </span>
+                            </a>
+
+                            <a class="logo logo-light" href="/students/Home/Index">
+                                <span class="logo-sm">
+                                    <img src="/students/img/knustlogo.png" alt="" height="22">
+                                </span>
+                                <span class="logo-lg">
+                                    <img src="/students/img/knustlogo.png" alt="" height="17">
+                                </span>
+                            </a>
+                        </div>
+
+                        <button type="button" class="btn btn-sm px-3 fs-16 header-item vertical-menu-btn topnav-hamburger" id="topnav-hamburger-icon">
+                            <span class="hamburger-icon">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+
+                    </div>
+
+                
+
+
+
+                    <div class="dropdown ms-sm-3 header-item topbar-user">
+
+                
+
+                        <button type="button" class="btn" id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <span class="d-flex align-items-center">
+                                    <img class="rounded-circle header-profile-user" src="data:image;base64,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" alt="Header Avatar">
+                                <span class="text-start ms-xl-2">
+                                    <span class="d-none d-xl-inline-block ms-1 fw-medium user-name-text">Samuel Mantey</span>
+                                </span>
+                            </span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- item-->
+                            <a class="dropdown-item" href="/students/Home/StudentProfile">
+                                <i class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"></i> <span class="align-middle">Profile</span>
+                            </a>
+                            <a class="dropdown-item" href="/students/Account/ManageDevices">
+                                <i class="mdi mdi-cog-outline text-muted fs-16 align-middle me-1"></i> <span class="align-middle">Manage devices</span>
+                            </a>
+                            <a class="dropdown-item" href="https://helpdesk.knust.edu.gh/" target="_blank">
+                                <i class="mdi mdi-lifebuoy text-muted fs-16 align-middle me-1"></i>
+                                <span class="align-middle">Help</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/students/Account/ForgotPassword">
+                                <i class="mdi mdi-wallet text-muted fs-16 align-middle me-1"></i> <span class="align-middle">Change password</span>
+                            </a>
+                            <a style="cursor: pointer" class="dropdown-item" onclick="document.querySelector('#logoutForm').submit()">
+                                <i class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i> <span class="align-middle" data-key="t-logout">Logout</span>
+                                
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- removeNotificationModal -->
+        <!-- ========== App Menu ========== -->
+        <div class="app-menu navbar-menu">
+            <!-- LOGO -->
+            <div class="navbar-brand-box">
+                <!-- Dark Logo-->
+                <a class="logo logo-dark" href="/students/Home/Index">
+                    <span class="logo-sm">
+                        <img src="/students/img/knustlogo.png" alt="" height="22">
+
+                    </span>
+                    <span class="logo-lg">
+                        <img src="/students/img/brandlogo.png" style="" alt="" height="50">
+                    </span>
+                    <!-- <div>KNUST STUDENT PORTAL</div> -->
+                </a>
+                <!-- Light Logo-->
+                <a class="logo logo-light" href="/students/Home/Index">
+                    <div>KNUST STUDENT PORTAL</div>
+                    <!-- <span class="logo-sm">
+                        <img src="assets/images/logo-sm.png" alt="" height="22">
+                    </span>
+                    <span class="logo-lg">
+                        <img src="assets/images/logo-light.png" alt="" height="17">
+                    </span> -->
+                </a>
+                <button type="button" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover" id="vertical-hover">
+                    <i class="ri-record-circle-line"></i>
+                </button>
+            </div>
+
+            <div id="scrollbar" data-simplebar="init" class="h-100"><div class="simplebar-wrapper" style="margin: 0px;"><div class="simplebar-height-auto-observer-wrapper"><div class="simplebar-height-auto-observer"></div></div><div class="simplebar-mask"><div class="simplebar-offset" style="right: 0px; bottom: 0px;"><div class="simplebar-content-wrapper" tabindex="0" role="region" aria-label="scrollable content" style="height: 100%; overflow: hidden scroll;"><div class="simplebar-content" style="padding: 0px;">
+                <div class="container-fluid">
+
+                    <div id="two-column-menu">
+                    </div>
+                    <ul class="navbar-nav" id="navbar-nav" data-simplebar="init"><div class="simplebar-wrapper" style="margin: 0px;"><div class="simplebar-height-auto-observer-wrapper"><div class="simplebar-height-auto-observer"></div></div><div class="simplebar-mask"><div class="simplebar-offset" style="right: 0px; bottom: 0px;"><div class="simplebar-content-wrapper" tabindex="0" role="region" aria-label="scrollable content" style="height: auto; overflow: hidden;"><div class="simplebar-content" style="padding: 0px;">
+                        <li class="menu-title"><span data-key="t-menu">Navigation</span></li>
+
+                        <li class="nav-item ">
+                            <a class="nav-link menu-link " href="/students/Home/Index">
+                                <i><img src="/students/img/custom-icons/ic_round-dashboard.png"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link   " href="/students/Home/AcademicStatusChecker">
+                                <i><img src="/students/img/custom-icons/healthicons_fingerprint.png"></i>
+                                <span>Status Checker</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link " href="/students/OnlineRegistration/RegistrationInstructions">
+                                <i><img src="/students/img/custom-icons/ooui_user-avatar.png"></i>
+                                <span>Course Registration</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link active" href="/students/OnlineRegistration/AcademicSemesterSelection">
+                                <i><img src="/students/img/custom-icons/material-symbols_edit-document-rounded.png"></i>
+                                <span>Registration Slip</span>
+                            </a>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link menu-link " href="/students/ResultChecker/AcademicSemSelection">
+                                <i><img src="/students/img/custom-icons/ic_round-screen-search-desktop.png"></i>
+                                <span>Check Results</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link " href="/students/LecturerAssessment/AssesmentInstructions">
+                                <i><img src="/students/img/custom-icons/ic_round-dashboard.png"></i>
+                                <span>Assess Lecturers</span>
+                            </a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link menu-link   " href="/students/Fees/MyFees">
+                                <i><img src="/students/img/custom-icons/fluent_payment-20-filled.png"></i>
+                                <span>Bill and Payments</span>
+                            </a>
+                        </li>
+
+                        <li style="min-height: 350px;">
+                        </li><li class="menu-title"><i class="ri-more-fill"></i> <span>OTHER SERVICES</span></li>
+
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="https://login.microsoftonline.com/" target="_blank">
+                                <i><img src="/students/img/custom-icons/ic_round-email (1).png"></i>
+                                <span>Student Email</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="https://pay.knust.edu.gh/" target="_blank">
+                                <i><img src="/students/img/custom-icons/mdi_account-payment.png"></i>
+                                <span>Payment Portal </span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="https://kcc.knust.edu.gh/" target="_blank">
+                                <i><img src="/students/img/custom-icons/ri_mental-health-fill.png"></i>
+                                <span>Counselling Centre </span>
+                            </a>
+                        </li>
+
+                    </div></div></div></div><div class="simplebar-placeholder" style="width: auto; height: 901px;"></div></div><div class="simplebar-track simplebar-horizontal" style="visibility: hidden;"><div class="simplebar-scrollbar" style="width: 0px; display: none;"></div></div><div class="simplebar-track simplebar-vertical" style="visibility: hidden;"><div class="simplebar-scrollbar" style="height: 0px; display: none;"></div></div></ul>
+                </div>
+                <!-- Sidebar -->
+            </div></div></div></div><div class="simplebar-placeholder" style="width: auto; height: 901px;"></div></div><div class="simplebar-track simplebar-horizontal" style="visibility: hidden;"><div class="simplebar-scrollbar" style="width: 0px; display: none;"></div></div><div class="simplebar-track simplebar-vertical" style="visibility: visible;"><div class="simplebar-scrollbar" style="height: 283px; transform: translate3d(0px, 0px, 0px); display: block;"></div></div></div>
+
+
+            <div class="sidebar-background"></div>
+
+
+        </div>
+        <!-- Left Sidebar End -->
+        <!-- Vertical Overlay-->
+        <div class="vertical-overlay"></div>
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+                    
+
+
+
+
+
+
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card ">
+            <div class="bg-soft-success position-relative">
+                <div class="card-body p-5 ">
+                    <div class="text-center">
+                        <h3>REGISTRATION SLIP</h3>
+                    </div>
+                </div>
+                <div class="shape">
+                    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgjs="http://svgjs.com/svgjs" width="1440" height="60" preserveAspectRatio="none" viewBox="0 0 1440 60">
+                        <g mask="url(&quot;#SvgjsMask1001&quot;)" fill="none">
+                            <path d="M 0,4 C 144,13 432,48 720,49 C 1008,50 1296,17 1440,9L1440 60L0 60z" style="fill: var(--vz-card-bg-custom);"></path>
+                        </g>
+                        <defs>
+                            <mask id="SvgjsMask1001">
+                                <rect width="1440" height="60" fill="#ffffff"></rect>
+                            </mask>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+            <form class="card-body p-4 text-center" method="post" action="/students/OnlineRegistration/AcademicSemesterSelection">
+                <div class="row">
+                    <div class="flexBox drpcen">
+                        <div class="mb-3">
+                            <label for="ForminputState" class="form-label">Select Academic Year</label>
+                            <select onchange="checkresult(this);" id="ForminputState" class="form-select text-center" data-val="true" data-val-required="The AcademicYear field is required." name="AcademicYear">
+                                <option selected=""> ------- </option>
+                            <option value="2025">2024-2025</option>
+<option value="2024">2023-2024</option>
+<option value="2023">2022-2023</option>
+<option value="2022">2021-2022</option>
+</select>
+                            <span class="text-danger field-validation-valid" data-valmsg-for="AcademicYear" data-valmsg-replace="true"></span>
+                        </div>
+                    </div><!--end col-->
+                </div>
+   
+                <div class="row">
+                    <div class="flexBox drpcen">
+                        <div class="mb-3">
+                            <label for="ForminputState" class="form-label">Select Semester</label>
+                            <select class="form-select text-center" data-val="true" data-val-required="The AcademicSemester field is required." id="AcademicSemester" name="AcademicSemester">
+                                <option selected=""> ------- </option>
+                            <option value="2">Second Semester</option>
+<option value="1">First Semester</option>
+</select>
+                            <span class="text-danger field-validation-valid" data-valmsg-for="AcademicSemester" data-valmsg-replace="true"></span>
+                        </div>
+                    </div><!--end col-->
+                </div>
+                <div class="text-center" style="padding-top: 100px;">
+                    <a class="btn btn-outline-danger" href="/students/Home/Index"><i class="las la-arrow-left"></i>Back To Main Menu</a>
+                    <button type="submit" class="btn btn-success">Download Registration Slip</button>
+                </div>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8M_F0bcFdDlOnuryNfN4_u2hDdHsVQ8ItUMnVJ1YXl_1ctowQy6hEuqPMZdmHYudWhsnnkxwcaoSSl8Pq6B8rREziu-_Pi3xBgRkDQoa-MYjCXTMvWszzZTyOBQqZfeaEu-PfLG0QsHh7tFtBIYOpJYW1dgR5FJE4NgtJXsJyIkYungQaUzjYqLMO3u47XPJgw"></form>
+        </div>
+    </div>
+</div>
+
+<div>
+    <!-- center modal -->
+    <div class="modal fade bs-example-modal-center" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <lord-icon src="https://cdn.lordicon.com/tdrtiskw.json" trigger="loop" colors="primary:#121331,secondary:#08a88a" style="width:120px;height:120px">
+                    </lord-icon>
+                    <div class="mt-4">
+                        <h5 class="mb-3"></h5>
+
+                        <div class="hstack gap-2 justify-content-center">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+</div>
+
+
+                </div>
+                <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+            <footer class="footer">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                <script>document.write(new Date().getFullYear())</script>2026 © Kwame Nkrumah University of Science and Technology.
+            </div>
+            <div class="col-sm-6">
+                <div class="text-sm-end d-none d-sm-block">
+                    Designed and Developed by UITS.
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+
+    <div id="pop-up-modal" class="modal fade pop-up-modal" tabindex="-1" role="dialog" aria-labelledby="pop-up-modal" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                        <lord-icon src="https://cdn.lordicon.com/tdrtiskw.json" trigger="loop" colors="primary:#121331,secondary:#08a88a" style="width:120px;height:120px">
+                        </lord-icon>
+                   
+                    <div class="mt-4">
+                        <h5 class="mb-3"></h5>
+
+                        <div class="hstack gap-2 justify-content-center">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://code.jquery.com/jquery-3.6.3.min.js" integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>
+
+
+    <!-- particles js -->
+    <script src="/students/assets/libs/particles.js/particles.js"></script>
+    <!-- particles app js -->
+    <script src="/students/assets/js/pages/particles.app.js"></script>
+    <!-- password-addon init -->
+    <script src="/students/assets/js/pages/password-addon.init.js"></script>
+
+    <!-- JAVASCRIPT -->
+<script src="/students/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/students/assets/libs/simplebar/simplebar.min.js"></script>
+<script src="/students/assets/libs/node-waves/waves.min.js"></script>
+<script src="/students/assets/libs/feather-icons/feather.min.js"></script>
+<script src="/students/assets/js/pages/plugins/lord-icon-2.1.0.js"></script>
+<script src="/students/assets/js/plugins.js"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script type="text/javascript" src="/assets/libs/choices.js/public/assets/scripts/choices.min.js"></script>
+<script type="text/javascript" src="/assets/libs/flatpickr/flatpickr.min.js"></script>
+
+<script src="/students/assets/libs/apexcharts/apexcharts.min.js"></script>
+<script src="/students/assets/js/pages/form-wizard.init.js"></script>
+
+
+    <!-- App js -->
+    
+    <script src="/students/lib/jquery/dist/jquery.js"></script>
+	<script src="/students/assets/js/app.js"></script>
+    <script>
+        var message = '';
+
+    
+    $(document).ready(function(){
+        if(message){
+            showErrorMessage();
+        }
+    });
+
+    function showErrorMessage(){
+           $(".bs-example-modal-center").modal('show');    
+    }
+    
+    </script>
+
+    <!-- apexcharts -->
+        <div id="logoutTimerModal" class="modal fade" data-bs-keyboard="false" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="logoutModalLabelNew" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 style="text-align: center !important; margin: 0 auto;" class="fw-bold text-center">Inactive Session Alert</h3>
+                    </div>
+
+                    <div class="modal-body text-center">
+                        <div>It seems like you've been inactive for a while. To ensure the security of your account, you'll be logged out soon. If you're still around, just click on the button below to stay logged in.</div>
+                        <div class="d-flex flex-column align-items-center mt-4">
+                            <div id="appid"></div>
+                            <div class="mt-4">
+                                <button id="activeSessionbtn" type="button" class="btn btn-success" data-bs-dismiss="modal">Continue Working</button>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+        </div>
+
+
+
+
+    <script>
+        var baseUrl = 'https://apps.knust.edu.gh/students/';
+        const allowedIdleTime = 300000; // 5 minutes
+        let maxIdleTime = allowedIdleTime;
+        let modalTimeOut = 60;
+        let logoutCounterId = null;
+        let timeoutId;
+        let isModalActive = false;
+        let modalInstance = new bootstrap.Modal(document.getElementById('logoutTimerModal'), { keyboard: false, backdrop: 'static' });
+
+        const FULL_DASH_ARRAY = 283;
+        const WARNING_THRESHOLD = 20;
+        const ALERT_THRESHOLD = 10;
+
+        const COLOR_CODES = {
+            info: { color: "green" },
+            warning: { color: "orange", threshold: WARNING_THRESHOLD },
+            alert: { color: "red", threshold: ALERT_THRESHOLD }
+        };
+
+        const TIME_LIMIT = 60;
+        let timeLeft = TIME_LIMIT;
+        let remainingPathColor = COLOR_CODES.info.color;
+
+        function _get(id) {
+            return document.getElementById(id);
+        }
+
+        function resetIdleTimeout() {
+            if (isModalActive) return; // Prevent resetting when modal is active
+
+            clearTimeout(timeoutId);
+            maxIdleTime = allowedIdleTime;
+            timeoutId = setTimeout(startTimer, maxIdleTime);
+        }
+
+        function resetModalTimer() {
+            clearInterval(logoutCounterId);
+            modalTimeOut = TIME_LIMIT;
+            timeLeft = TIME_LIMIT;
+        }
+
+        // Attach event listeners to detect user activity and reset idle timer
+        $(document).on("mousemove click keydown scroll", resetIdleTimeout);
+
+        $('#activeSessionbtn').on('click', function () {
+            isModalActive = false; // Allow idle reset again
+            resetModalTimer(); // Reset modal countdown
+            resetIdleTimeout(); // Restart idle timeout
+            modalInstance.hide(); // Hide modal
+        });
+
+        function startTimer() {
+            isModalActive = true; // Prevent idle timeout reset while modal is active
+            renderTimer(); // Initialize the circular timer
+            modalInstance.show(); // Show Bootstrap 5 modal
+
+            logoutCounterId = setInterval(() => {
+                timeLeft = modalTimeOut--;
+                _get("base-timer-label").innerHTML = formatTime(timeLeft);
+                setCircleDasharray();
+                setRemainingPathColor(timeLeft);
+
+                if (timeLeft === 0) {
+                    $.ajax({
+                        url: baseUrl + 'Account/InitLogout',
+                        type: 'GET',
+                        success: (response) => {
+                            if (response.status) {
+                                window.location = baseUrl + "Account/Login";
+                            }
+                        }
+                    });
+                    clearInterval(logoutCounterId);
+                }
+            }, 1000);
+        }
+
+        function renderTimer() {
+            _get("appid").innerHTML = `
+                <div class="base-timer">
+                    <svg class="base-timer__svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <g class="base-timer__circle">
+                            <circle class="base-timer__path-elapsed" cx="50" cy="50" r="45"></circle>
+                            <path
+                                id="base-timer-path-remaining"
+                                stroke-dasharray="${FULL_DASH_ARRAY}"
+                                class="base-timer__path-remaining ${remainingPathColor}"
+                                d="M 50, 50 m -45, 0 a 45,45 0 1,0 90,0 a 45,45 0 1,0 -90,0"
+                            ></path>
+                        </g>
+                    </svg>
+                    <span id="base-timer-label" class="base-timer__label">${formatTime(modalTimeOut)}</span>
+                </div>
+            `;
+        }
+
+        function formatTime(time) {
+            const minutes = Math.floor(time / 60);
+            let seconds = time % 60;
+            return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        }
+
+        function setRemainingPathColor(timeLeft) {
+            const { alert, warning, info } = COLOR_CODES;
+            let pathRemaining = _get("base-timer-path-remaining");
+
+            // Remove all colors before applying new one
+            pathRemaining.classList.remove(info.color, warning.color, alert.color);
+
+            if (timeLeft <= alert.threshold) {
+                pathRemaining.classList.add(alert.color);
+            } else if (timeLeft <= warning.threshold) {
+                pathRemaining.classList.add(warning.color);
+            } else {
+                pathRemaining.classList.add(info.color);
+            }
+        }
+
+        function calculateTimeFraction() {
+            const rawTimeFraction = timeLeft / TIME_LIMIT;
+            return rawTimeFraction - (1 / TIME_LIMIT) * (1 - rawTimeFraction);
+        }
+
+        function setCircleDasharray() {
+            const circleDasharray = `${(calculateTimeFraction() * FULL_DASH_ARRAY).toFixed(0)} 283`;
+            _get("base-timer-path-remaining").setAttribute("stroke-dasharray", circleDasharray);
+        }
+
+        // Initialize idle timeout on page load
+        timeoutId = setTimeout(startTimer, maxIdleTime);
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            var popUpMessage = '';
+            if (popUpMessage) {
+                var popUpModal = new bootstrap.Modal(document.getElementById('pop-up-modal'));
+                popUpModal.show();
+            }
+        });
+    </script>
+
+
+<svg id="SvgjsSvg1001" width="2" height="0" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgjs="http://svgjs.dev" style="overflow: hidden; top: -100%; left: -100%; position: absolute; opacity: 0;"><defs id="SvgjsDefs1002"></defs><polyline id="SvgjsPolyline1003" points="0,0"></polyline><path id="SvgjsPath1004" d="M0 0 "></path></svg></body></html>

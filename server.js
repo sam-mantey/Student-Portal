@@ -83,6 +83,65 @@ app.get('/students/Home/Index', (req, res) => {
     res.sendFile('students/Home/Index.html', { root: '.' });
 });
 
+app.get('/students/Home/AcademicStatusChecker', (req, res) => {
+    res.sendFile('students/Home/academic-status-checker.html', { root: '.' });
+});
+
+app.get('/students/LecturerAssessment/AssesmentInstructions', (req, res) => {
+    res.sendFile('students/Home/assess-lecturers.html', { root: '.' });
+});
+
+app.get('/students/Billing/ViewBills', (req, res) => {
+    res.sendFile('students/Home/bill-and-payments.html', { root: '.' });
+});
+
+app.get('/students/OnlineRegistration/AcademicSemesterSelection', (req, res) => {
+    res.sendFile('students/Home/course-reg-selection.html', { root: '.' });
+});
+
+app.get('/students/Fees/MyFees', (req, res) => {
+    res.sendFile('students/Home/my-fees.html', { root: '.' });
+});
+
+app.get('/students/OnlineRegistration/RegistrationInstructions', (req, res) => {
+    res.sendFile('students/Home/registration-instructions.html', { root: '.' });
+});
+
+app.get('/students/ResultChecker/AcademicSemSelection', (req, res) => {
+    res.sendFile('students/Home/result-checker-selection.html', { root: '.' });
+});
+
+/**
+ * POST routes for form submissions
+ * These handle button clicks from the portal pages
+ */
+app.post('/students/OnlineRegistration/AcademicSemesterSelection', (req, res) => {
+    // Handle Download Registration Slip button click
+    // For honeypot purposes, we just redirect back to the same page
+    // In a real portal, this would generate a PDF
+    res.redirect('/students/OnlineRegistration/AcademicSemesterSelection');
+});
+
+app.post('/students/ResultChecker/AcademicSemSelection', (req, res) => {
+    // Handle Display Results button click
+    // For honeypot purposes, we just redirect back to the same page
+    // In a real portal, this would show the results page
+    res.redirect('/students/ResultChecker/AcademicSemSelection');
+});
+
+/**
+ * Logout route
+ */
+app.get('/students/Account/Logout', (req, res) => {
+    // Redirect to login page
+    res.redirect('/');
+});
+
+app.post('/students/Account/Logout', (req, res) => {
+    // Redirect to login page
+    res.redirect('/');
+});
+
 /**
  * Fallback route to serve index.html for any other requests
  */
