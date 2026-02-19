@@ -17,8 +17,9 @@ async function seedDatabase() {
         connection = await mysql.createConnection(dbConfig);
         console.log('Connected successfully.');
 
-        // 1. Seed Academic Years (4 Years)
+        // 1. Seed Academic Years (5 Years)
         const academicYears = [
+            { name: '2024-2025', value: '2025' },
             { name: '2023-2024', value: '2024' },
             { name: '2022-2023', value: '2023' },
             { name: '2021-2022', value: '2022' },
@@ -146,6 +147,17 @@ async function seedDatabase() {
             { code: 'COE 482', name: 'Machine Learning', credits: 3 },
             { code: 'COE 466', name: 'Internet of Things', credits: 3 },
             { code: 'CENG 452', name: 'Industrial Practice', credits: 1 }, // Total: 16
+
+            // Year 5 Sem 1 (2024-2025)
+            { code: 'COE 551', name: 'Advanced AI', credits: 3 },
+            { code: 'COE 553', name: 'Cyber Warfare', credits: 3 },
+            { code: 'COE 557', name: 'Thesis Phase I', credits: 3 },
+            { code: 'COE 569', name: 'Quantum Computing', credits: 3 },
+
+            // Year 5 Sem 2 (2024-2025)
+            { code: 'COE 552', name: 'Thesis Phase II', credits: 6 },
+            { code: 'COE 558', name: 'Blockchain Technology', credits: 3 },
+            { code: 'COE 582', name: 'Big Data Analytics', credits: 3 },
         ];
 
         for (const c of courses) {
@@ -263,6 +275,23 @@ async function seedDatabase() {
                     { code: 'COE 482', mark: 86, grade: 'A' },
                     { code: 'COE 466', mark: 80, grade: 'A' },
                     { code: 'CENG 452', mark: 95, grade: 'A' }
+                ]
+            },
+            // Y5 S1 (2024-2025)
+            {
+                ay: '2025', sem: '1', results: [
+                    { code: 'COE 551', mark: 88, grade: 'A' },
+                    { code: 'COE 553', mark: 85, grade: 'A' },
+                    { code: 'COE 557', mark: 90, grade: 'A' },
+                    { code: 'COE 569', mark: 82, grade: 'A' }
+                ]
+            },
+            // Y5 S2 (2024-2025)
+            {
+                ay: '2025', sem: '2', results: [
+                    { code: 'COE 552', mark: 92, grade: 'A' },
+                    { code: 'COE 558', mark: 89, grade: 'A' },
+                    { code: 'COE 582', mark: 85, grade: 'A' }
                 ]
             }
         ];
