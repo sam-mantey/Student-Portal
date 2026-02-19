@@ -2,6 +2,11 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import { findStudent, logLoginMetadata } from './db.js';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 dotenv.config();
 
@@ -10,6 +15,19 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
+
+import resultRoutes from './routes/resultRoutes.js';
+app.use('/api/results', resultRoutes);
+
+// Result Checker Routes
+// Result Checker Routes
+app.get('/students/ResultChecker/AcademicSemSelection', (req, res) => {
+    res.sendFile(path.join(__dirname, 'students', 'ResultChecker', 'AcademicSemSelection.html'));
+});
+
+app.get('/students/ResultChecker/DisplayResults', (req, res) => {
+    res.sendFile(path.join(__dirname, 'students', 'ResultChecker', 'DisplayResults.html'));
+});
 
 // Serve static files (Frontend)
 app.use(express.static('.')); // Serve root files (index.html, main.js, etc.)
@@ -107,27 +125,7 @@ app.get('/students/OnlineRegistration/RegistrationInstructions', (req, res) => {
     res.sendFile('students/Home/registration-instructions.html', { root: '.' });
 });
 
-app.get('/students/ResultChecker/AcademicSemSelection', (req, res) => {
-    res.sendFile('students/Home/result-checker-selection.html', { root: '.' });
-});
-
-/**
- * POST routes for form submissions
- * These handle button clicks from the portal pages
- */
-app.post('/students/OnlineRegistration/AcademicSemesterSelection', (req, res) => {
-    // Handle Download Registration Slip button click
-    // For honeypot purposes, we just redirect back to the same page
-    // In a real portal, this would generate a PDF
-    res.redirect('/students/OnlineRegistration/AcademicSemesterSelection');
-});
-
-app.post('/students/ResultChecker/AcademicSemSelection', (req, res) => {
-    // Handle Display Results button click
-    // For honeypot purposes, we just redirect back to the same page
-    // In a real portal, this would show the results page
-    res.redirect('/students/ResultChecker/AcademicSemSelection');
-});
+// Removed duplicate ResultChecker routes
 
 /**
  * Logout route

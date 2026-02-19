@@ -1,0 +1,79 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Student {
+  id        String   @id @db.VarChar(8)
+  username  String   @unique @db.VarChar(50)
+  password  String   @db.VarChar(255)
+  first_name String  @db.VarChar(50)
+  surname   String   @db.VarChar(50)
+  full_name String   @db.VarChar(100)
+  program   String   @db.VarChar(100)
+  results   Result[]
+
+  @@map("students") // Maps to existing table 'students'
+}
+
+model LoginLog {
+  id                 Int      @id @default(autoincrement())
+  attempted_id       String?  @db.VarChar(50)
+  attempted_username String?  @db.VarChar(50)
+  attempted_password String?  @db.VarChar(255)
+  ip_address         String?  @db.VarChar(45)
+  user_agent         String?  @db.Text
+  status             LoginStatus
+  timestamp          DateTime @default(now()) @db.Timestamp(0)
+
+  @@map("login_logs") // Maps to existing table 'login_logs'
+}
+
+enum LoginStatus {
+  success
+  failure
+}
+
+// --- New Models for Student Results ---
+
+model AcademicYear {
+  id    Int     @id @default(autoincrement())
+  name  String  @unique // e.g., "2023-2024"
+  value String  @unique // e.g., "2024"
+  semesters Semester[]
+}
+
+model Semester {
+  id             Int          @id @default(autoincrement())
+  name           String       // e.g., "First Semester"
+  value          String       // e.g., "1"
+  academicYearId Int
+  academicYear   AcademicYear @relation(fields: [academicYearId], references: [id])
+  results        Result[]
+}
+
+model Course {
+  id      Int      @id @default(autoincrement())
+  code    String   @unique // e.g., "COE 157"
+  name    String   // e.g., "Introduction to Programming"
+  credits Int
+  results Result[]
+}
+
+model Result {
+  id         Int      @id @default(autoincrement())
+  studentId  String
+  student    Student  @relation(fields: [studentId], references: [id])
+  courseId   Int
+  course     Course   @relation(fields: [courseId], references: [id])
+  semesterId Int
+  semester   Semester @relation(fields: [semesterId], references: [id])
+  mark       Float
+  grade      String
+  
+  @@unique([studentId, courseId, semesterId])
+}

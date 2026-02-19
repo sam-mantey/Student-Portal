@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="vertical" data-topbar="dark" data-layout-style="default" data-sidebar="light"
+    data-sidebar-size="lg" data-sidebar-visibility="show" data-layout-mode="light" data-layout-width="fluid"
+    data-layout-position="fixed" data-preloader="disable">
+
+<head>
+    <!-- Font Style -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400" rel="stylesheet">
+    <!-- App favicon -->
+    <meta charset="utf-8">
+    <title>Academic Result | KNUST Student Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Ofori" name="author">
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="/students/assets/images/favicon.png">
+
+    <!-- Layout config Js -->
+    <script src="/students/assets/js/layout.js"></script>
+    <link href="/students/assets/css/style.css" rel="stylesheet" type="text/css">
+
+    <!-- Bootstrap Css -->
+    <link href="/students/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <!-- Icons Css -->
+    <link href="/students/assets/css/icons.min.css" rel="stylesheet" type="text/css">
+    <!-- App Css-->
+    <link href="/students/assets/css/app.min.css" rel="stylesheet" type="text/css">
+    <!-- Custom Css-->
+    <link href="/students/assets/css/style.css" rel="stylesheet" type="text/css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        crossorigin="anonymous">
+
+    <link href="/students/css/site.css" rel="stylesheet">
+
+    <style>
+        /* Timer styles omitted for brevity, keeping existing styles */
+        .base-timer {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .base-timer__label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 2;
+        }
+
+        .base-timer__svg {
+            transform: scaleX(-1);
+        }
+
+        .base-timer__circle {
+            fill: none;
+            stroke: none;
+        }
+
+        .base-timer__path-elapsed {
+            stroke-width: 7px;
+            stroke: grey;
+        }
+
+        .base-timer__path-remaining {
+            stroke-width: 7px;
+            stroke-linecap: round;
+            transform: rotate(90deg);
+            transform-origin: center;
+            transition: 1s linear all;
+            fill-rule: nonzero;
+            stroke: currentColor;
+        }
+
+        .base-timer__path-remaining.green {
+            color: rgb(0, 116, 39);
+        }
+
+        .base-timer__path-remaining.orange {
+            color: orange;
+        }
+
+        .base-timer__path-remaining.red {
+            color: red;
+        }
+
+        /* Sidebar Styles from Index.html */
+        .app-menu.navbar-menu {
+            background-color: #ffffff !important;
+            border-right: 1px solid #e9ebec !important;
+        }
+
+        .navbar-brand-box {
+            background-color: #004d3d !important;
+            display: flex;
+            align-items: center;
+            padding: 0 1.3rem;
+            height: 70px;
+            width: 250px;
+            transition: all 0.3s;
+        }
+
+        [data-sidebar-size="sm"] .navbar-brand-box {
+            width: 70px;
+        }
+
+        [data-sidebar-size="sm"] .logo-lg-text {
+            display: none;
+        }
+
+        .logo-lg-text {
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            margin-left: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .navbar-nav .nav-item .nav-link {
+            color: #6d7080 !important;
+            font-weight: 500 !important;
+        }
+
+        .navbar-nav .nav-item .nav-link:hover {
+            color: #004d3d !important;
+        }
+
+        .navbar-nav .nav-item .nav-link i {
+            color: #6d7080 !important;
+            width: 20px;
+            margin-right: 10px;
+        }
+
+        .navbar-nav .nav-item .nav-link i img {
+            width: 20px;
+        }
+
+        .navbar-nav .nav-item .nav-link.active {
+            color: #004d3d !important;
+            background-color: #dcfce7 !important;
+            font-weight: 600 !important;
+        }
+
+        .navbar-nav .nav-item .nav-link.active i,
+        .navbar-nav .nav-item .nav-link.active i img {
+            filter: brightness(0) saturate(100%) invert(18%) sepia(38%) house-dark(49deg) saturate(3821%) hue-rotate(151deg) brightness(92%) contrast(101%);
+        }
+
+        .navbar-nav .nav-item .nav-link.active::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: #00816a;
+        }
+
+        .menu-title {
+            color: #919da9 !important;
+            text-transform: uppercase !important;
+            font-size: 11px !important;
+            letter-spacing: .05em !important;
+            font-weight: 700 !important;
+            padding: 12px 20px !important;
+        }
+
+        /* Fix Collapsed Sidebar Hover Bug */
+        [data-sidebar-size="sm"] .navbar-menu .navbar-nav .nav-item:hover>.nav-link {
+            background-color: #f3f6f9 !important;
+            color: #004d3d !important;
+        }
+
+        [data-sidebar-size="sm"] .navbar-menu .navbar-nav .nav-item:hover>.menu-dropdown,
+        [data-sidebar-size="sm"] .navbar-menu .navbar-nav .nav-link span {
+            background-color: #ffffff !important;
+            box-shadow: 0 5px 10px rgba(30, 32, 37, 0.12);
+            border: 1px solid #e9ebec;
+            color: #004d3d !important;
+            left: 70px !important;
+        }
+
+        /* Essential for dark to light transition bugs */
+        [data-sidebar-size="sm"] .navbar-menu .navbar-nav .nav-link::after {
+            display: none !important;
+        }
+
+        [data-sidebar-size="sm"] .navbar-menu .navbar-nav .nav-link:hover span {
+            display: block !important;
+            position: absolute;
+            top: 0;
+            padding: 12px 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+
+        <header id="page-topbar">
+            <div class="layout-width">
+                <div class="navbar-header">
+                    <div class="d-flex">
+                        <!-- LOGO -->
+                        <div class="navbar-brand-box horizontal-logo" style=" height: 4.4rem;">
+                            <a class="logo logo-dark" href="/students/Home/Index">
+                                <span class="logo-sm">
+                                    <img src="/students/img/knustlogo.png" alt="" height="22">
+                                </span>
+                                <span class="logo-lg">
+                                    <img src="/students/img/knustlogo.png" alt="" height="17">
+                                </span>
+                            </a>
+
+                            <a class="logo logo-light" href="/students/Home/Index">
+                                <span class="logo-sm">
+                                    <img src="/students/img/knustlogo.png" alt="" height="22">
+                                </span>
+                                <span class="logo-lg">
+                                    <img src="/students/img/knustlogo.png" alt="" height="17">
+                                </span>
+                            </a>
+                        </div>
+
+                        <button type="button"
+                            class="btn btn-sm px-3 fs-16 header-item vertical-menu-btn topnav-hamburger"
+                            id="topnav-hamburger-icon">
+                            <span class="hamburger-icon">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+
+                    </div>
+
+                    <div class="dropdown ms-sm-3 header-item topbar-user">
+                        <button type="button" class="btn" id="page-header-user-dropdown" data-bs-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="false">
+                            <span class="d-flex align-items-center">
+                                <img class="rounded-circle header-profile-user" src="/students/img/user-profile.jpg"
+                                    alt="Header Avatar">
+                                <span class="text-start ms-xl-2">
+                                    <span class="d-none d-xl-inline-block ms-1 fw-medium user-name-text">ASARE-ADJEI
+                                        Samuel Mantey</span>
+                                </span>
+                            </span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- item-->
+                            <a class="dropdown-item" href="/students/Home/StudentProfile">
+                                <i class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"></i> <span
+                                    class="align-middle">Profile</span>
+                            </a>
+                            <a class="dropdown-item" href="/students/Account/ManageDevices">
+                                <i class="mdi mdi-cog-outline text-muted fs-16 align-middle me-1"></i> <span
+                                    class="align-middle">Manage devices</span>
+                            </a>
+                            <a class="dropdown-item" href="https://helpdesk.knust.edu.gh/" target="_blank">
+                                <i class="mdi mdi-lifebuoy text-muted fs-16 align-middle me-1"></i>
+                                <span class="align-middle">Help</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/students/Account/ForgotPassword">
+                                <i class="mdi mdi-wallet text-muted fs-16 align-middle me-1"></i> <span
+                                    class="align-middle">Change password</span>
+                            </a>
+                            <a style="cursor: pointer" class="dropdown-item"
+                                onclick="document.querySelector('#logoutForm').submit()">
+                                <i class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i> <span
+                                    class="align-middle" data-key="t-logout">Logout</span>
+
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <form action="/students/Account/Logout" id="logoutForm" method="post"></form>
+
+        <!-- ========== App Menu ========== -->
+        <div class="app-menu navbar-menu">
+            <!-- LOGO -->
+            <div class="navbar-brand-box">
+                <!-- Dark Logo-->
+                <a class="logo logo-dark" href="/students/Home/Index">
+                    <span class="logo-sm">
+                        <img src="/students/img/knustlogo.png" alt="" height="22">
+
+                    </span>
+                    <span class="logo-lg">
+                        <img src="/students/img/brandlogo.png" alt="" height="50">
+                    </span>
+                </a>
+                <!-- Light Logo-->
+                <a class="logo logo-light" href="/students/Home/Index">
+                    <div>KNUST STUDENT PORTAL</div>
+                </a>
+                <button type="button" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover"
+                    id="vertical-hover">
+                    <i class="ri-record-circle-line"></i>
+                </button>
+            </div>
+
+            <div id="scrollbar">
+                <div class="container-fluid">
+                    <ul class="navbar-nav" id="navbar-nav">
+                        <li class="menu-title"><span data-key="t-menu">Navigation</span></li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="/students/Home/Index">
+                                <i><img src="/students/img/custom-icons/ic_round-dashboard.png"></i> <span
+                                    data-key="t-dashboards">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="/students/Home/AcademicStatusChecker">
+                                <i><img src="/students/img/custom-icons/healthicons_fingerprint.png"></i> <span>Status
+                                    Checker</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="/students/OnlineRegistration/AcademicSemesterSelection">
+                                <i><img src="/students/img/custom-icons/ooui_user-avatar.png"></i> <span>Course
+                                    Registration</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="/students/OnlineRegistration/RegistrationInstructions">
+                                <i><img src="/students/img/custom-icons/material-symbols_edit-document-rounded.png"></i>
+                                <span>Registration Slip</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link active" href="/students/ResultChecker/AcademicSemSelection">
+                                <i><img src="/students/img/custom-icons/ic_round-screen-search-desktop.png"></i>
+                                <span>Check Results</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="/students/Fees/MyFees">
+                                <i><img src="/students/img/custom-icons/fluent_payment-20-filled.png"></i> <span>Bill
+                                    and Payments</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="javascript:void(0)"
+                                onclick="document.querySelector('#logoutForm').submit()">
+                                <i class="ri-logout-box-line"></i> <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sidebar-background"></div>
+        </div>
+        <div class="vertical-overlay"></div>
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+
+
+                    <div class="row justify-content-center">
+                        <div class="col-lg-10">
+                            <div class="card" id="invoiceList">
+                                <div class="bg-soft-success position-relative">
+                                    <div class="card-body p-5">
+                                        <div class="text-center">
+                                            <h3>KWAME NKRUMAH UNIVERSITY OF SCIENCE AND TECHNOLOGY, KUMASI</h3>
+                                            <h5> Department of Computer Science</h5>
+                                            <h5 id="academic-period-label"> RESULTS FOR SEMESTER ...</h5>
+                                        </div>
+                                    </div>
+                                    <div class="shape">
+                                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1"
+                                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                                            xmlns:svgjs="http://svgjs.com/svgjs" width="1440" height="60"
+                                            preserveAspectRatio="none" viewBox="0 0 1440 60">
+                                            <g mask="url(&quot;#SvgjsMask1001&quot;)" fill="none">
+                                                <path
+                                                    d="M 0,4 C 144,13 432,48 720,49 C 1008,50 1296,17 1440,9L1440 60L0 60z"
+                                                    style="fill: var(--vz-card-bg-custom);"></path>
+                                            </g>
+                                            <defs>
+                                                <mask id="SvgjsMask1001">
+                                                    <rect width="1440" height="60" fill="#ffffff"></rect>
+                                                </mask>
+                                            </defs>
+                                        </svg>
+                                    </div>
+                                </div>
+
+
+                                <div id="academicdetails" class="card-body p-4 text-center">
+
+                                    <div>
+                                        <div class="table-responsive ">
+                                            <table class="table table-bordered table-striped text-start">
+                                                <thead class="table-light">
+                                                    <tr style="font-weight: 500;">
+                                                        <th scope="col">Name:</th>
+                                                        <th scope="col" id="student-name">...</th>
+                                                        <th scope="col">Year:</th>
+                                                        <th scope="col" id="student-year">...</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr style="font-weight: 500;">
+                                                        <th scope="row">Index No:</th>
+                                                        <td id="student-index">...</td>
+                                                        <td>Programme:</td>
+                                                        <td id="student-program">...</td>
+                                                    </tr>
+                                                    <tr style="font-weight: 500;">
+                                                        <th scope="row">Student ID:</th>
+                                                        <td id="student-id">...</td>
+                                                        <td>Date</td>
+                                                        <td id="current-date">...</td>
+                                                    </tr>
+                                                    <tr style="font-weight: 500;">
+                                                        <th scope="row">Email:</th>
+                                                        <td id="student-email">...</td>
+                                                        <td>Option</td>
+                                                        <td id="student-option">General</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            <!-- end table -->
+                                        </div>
+                                        <div class="table-responsive ">
+                                            <table class="table table-bordered table-striped align-middle">
+                                                <thead class="table-light">
+                                                    <tr>
+
+                                                        <th scope="col">Course Code</th>
+                                                        <th scope="col">Course Name</th>
+                                                        <th scope="col">Credits</th>
+                                                        <th scope="col">Total Mark</th>
+                                                        <th scope="col">Grade</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="products-list">
+                                                    <!-- Results injected here -->
+                                                </tbody>
+                                            </table>
+                                            <!-- end table -->
+                                        </div>
+                                        <div class="table-responsive ">
+                                            <table class="table table-bordered table-striped align-middle">
+                                                <thead class="table-light">
+                                                    <tr>
+
+                                                        <th scope="col"></th>
+                                                        <th scope="col"></th>
+                                                        <th scope="col">Semester</th>
+                                                        <th scope="col">Cumulative</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td scope="row" rowspan="3"></td>
+                                                        <td>Credits Registered:</td>
+                                                        <td id="sem-credits-reg">0</td>
+                                                        <td id="cum-credits-reg">0</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <!-- <th scope="row"></th> -->
+                                                        <td>Credits Obtained:</td>
+                                                        <td id="sem-credits-obt">0</td>
+                                                        <td id="cum-credits-obt">0</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <!-- <th scope="row"></th> -->
+                                                        <td>Credits Calculated:</td>
+                                                        <td id="sem-credits-calc">0</td>
+                                                        <td id="cum-credits-calc">0</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th scope="row">Courses Trailing:</th>
+                                                        <td>Weighted Marks:</td>
+                                                        <td id="sem-weighted-marks">0</td>
+                                                        <td id="cum-weighted-marks">0</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th style="color: red;" scope="row">
+                                                            &lt;none&gt;
+                                                        </th>
+                                                        <td>CWA:</td>
+                                                        <td id="sem-cwa">0.00</td>
+                                                        <td id="cum-cwa">0.00</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            <div class="table-responsive ">
+                                                <table class="table table-bordered table-striped align-middle">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th scope="col">#</th>
+                                                            <th scope="col">Tag</th>
+                                                            <th scope="col">Reason</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    </tbody>
+                                                </table>
+                                                <!-- end table -->
+                                            </div>
+                                            <!-- end table -->
+                                        </div>
+
+                                    </div>
+                                    <div class="text-center" style="padding-top: 100px;">
+                                        <a class="btn btn-outline-danger"
+                                            href="/students/ResultChecker/AcademicSemSelection"><i
+                                                class="ri-arrow-left-line align-bottom me-1"></i> Back</a>
+                                        <a href="javascript:window.print()" class="btn btn-success"><i
+                                                class="ri-printer-line align-bottom me-1"></i> Print Result Slip</a>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <script>document.write(new Date().getFullYear())</script>2026 © Kwame Nkrumah University of
+                            Science and Technology.
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-sm-end d-none d-sm-block">
+                                Designed and Developed by UITS.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+
+
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="pop-up-modal" class="modal fade pop-up-modal" tabindex="-1" role="dialog" aria-labelledby="pop-up-modal"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <lord-icon src="https://cdn.lordicon.com/tdrtiskw.json" trigger="loop"
+                        colors="primary:#121331,secondary:#08a88a" style="width:120px;height:120px">
+                    </lord-icon>
+
+                    <div class="mt-4">
+                        <h5 class="mb-3" id="modal-message"></h5>
+                        <div class="hstack gap-2 justify-content-center">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://code.jquery.com/jquery-3.6.3.min.js"
+        integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>
+    <script src="/students/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/students/assets/libs/simplebar/simplebar.min.js"></script>
+    <script src="/students/assets/libs/node-waves/waves.min.js"></script>
+    <script src="/students/assets/libs/feather-icons/feather.min.js"></script>
+    <script src="/students/assets/js/pages/plugins/lord-icon-2.1.0.js"></script>
+    <script src="/students/assets/js/plugins.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="/students/assets/js/app.js"></script>
+
+    <script type="module">
+        import { getCurrentUser } from '/auth.js';
+
+        async function fetchAndDisplayResults() {
+            // Get selection from sessionStorage
+            const resultQuery = JSON.parse(sessionStorage.getItem('resultQuery'));
+            const currentUser = getCurrentUser();
+
+            if (!resultQuery || !currentUser) {
+                // accessing directly without selection or while logged out
+                // Optionally redirect back to selection or show error
+                if (!currentUser) window.location.href = '/';
+                else window.location.href = '/students/ResultChecker/AcademicSemSelection';
+                return;
+            }
+
+            const { studentId, year, sem } = resultQuery;
+
+            // Update header
+            const semText = sem === '1' ? 'SEMESTER 1' : 'SEMESTER 2';
+            const yearText = `${year - 1}/${year}`;
+
+            document.getElementById('academic-period-label').innerText = `RESULTS FOR ${semText}, ${yearText} ACADEMIC YEAR`;
+
+            try {
+                const response = await fetch('/api/results/fetch', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ studentId, academicYear: year, academicSemester: sem })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    renderTable(data);
+                } else {
+                    alert(data.message || 'Failed to fetch results');
+                    // Go back
+                    window.location.href = '/students/ResultChecker/AcademicSemSelection';
+                }
+            } catch (error) {
+                console.error('Error fetching results:', error);
+                alert('An error occurred while fetching results.');
+            }
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('products-list');
+            tbody.innerHTML = '';
+
+            let totalCredits = 0;
+            let totalWeightedMarks = 0;
+
+            data.results.forEach((result, index) => {
+                const row = `
+                    <tr>
+                        <td class="fw-medium">${result.course_code}</td>
+                        <td>${result.course_name}</td>
+                        <td>${result.credits}</td>
+                        <td>${result.mark}</td>
+                        <td>${result.grade}</td>
+                    </tr>
+                 `;
+                tbody.insertAdjacentHTML('beforeend', row);
+
+                totalCredits += result.credits;
+                totalWeightedMarks += (result.mark * result.credits);
+            });
+
+            // Update Student Details
+            if (data.student) {
+                document.getElementById('student-name').innerText = data.student.name || '';
+                document.getElementById('student-year').innerText = data.student.year || '';
+                document.getElementById('student-index').innerText = data.student.indexNo || 'N/A'; // Need to add to backend
+                document.getElementById('student-program').innerText = (data.student.program || '').toUpperCase();
+                document.getElementById('student-id').innerText = data.student.id || '';
+
+                // Format Date
+                const now = new Date();
+                const dateStr = now.toLocaleString('en-US', { day: 'numeric', month: 'numeric', year: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: true });
+                document.getElementById('current-date').innerText = dateStr;
+
+                document.getElementById('student-email').innerText = data.student.email || 'N/A';
+                document.getElementById('student-option').innerText = data.student.option || 'General';
+
+                // Update Header User Name
+                const headerName = document.querySelector('.user-name-text');
+                if (headerName) headerName.innerText = data.student.name;
+            }
+
+            // Update Summary Stats (Semester)
+            const cwa = totalCredits > 0 ? (totalWeightedMarks / totalCredits).toFixed(2) : '0.00';
+
+            document.getElementById('sem-credits-reg').innerText = totalCredits;
+            document.getElementById('sem-credits-obt').innerText = totalCredits;
+            document.getElementById('sem-credits-calc').innerText = totalCredits;
+            document.getElementById('sem-weighted-marks').innerText = totalWeightedMarks;
+            document.getElementById('sem-cwa').innerText = cwa;
+
+            // Update Summary Stats (Cumulative) - Mocking mostly same as semester for now as we don't have history
+            // In a real app, backend would calculate this.
+            document.getElementById('cum-credits-reg').innerText = data.summary.cumulativeCredits || totalCredits;
+            document.getElementById('cum-credits-obt').innerText = data.summary.cumulativeCredits || totalCredits;
+            document.getElementById('cum-credits-calc').innerText = data.summary.cumulativeCredits || totalCredits;
+            document.getElementById('cum-weighted-marks').innerText = data.summary.cumulativeWeightedMarks || totalWeightedMarks;
+            document.getElementById('cum-cwa').innerText = data.summary.cumulativeCwa || cwa;
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchAndDisplayResults);
+    </script>
+</body>
+
+</html>

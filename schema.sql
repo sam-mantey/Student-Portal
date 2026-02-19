@@ -33,5 +33,5 @@ CREATE TABLE IF NOT EXISTS login_logs (
 INSERT INTO students (id, username, password, first_name, surname, full_name, program)
 VALUES 
 ('20366432', 'eamankwah', 'pass123', 'Elizabeth', 'Amankwah', 'Amankwah Elizabeth', 'Bachelor of Science (COMPUTER SCIENCE)'),
-('20123456', 'smantey', 'smantey2024', 'Samuel', 'Mantey', 'Samuel Mantey', 'Bachelor of Science (COMPUTER ENGINEERING)')
+('20123456', 'smantey', 'smantey2024', 'Samuel', 'Mantey', 'ASARE-ADJEI Samuel Mantey', 'Bachelor of Science (COMPUTER ENGINEERING)')
 ON DUPLICATE KEY UPDATE id=id;

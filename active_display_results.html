@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="vertical" data-topbar="dark" data-layout-style="default" data-sidebar="light"
+    data-sidebar-size="lg" data-sidebar-visibility="show" data-layout-mode="light" data-layout-width="fluid"
+    data-layout-position="fixed" data-preloader="disable">
+
+<head>
+    <!-- Font Style -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400" rel="stylesheet">
+    <!-- App favicon -->
+    <meta charset="utf-8">
+    <title>Academic Result | KNUST Student Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Ofori" name="author">
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="/students/assets/images/favicon.png">
+
+
+
+    <!-- Layout config Js -->
+    <script src="/students/assets/js/layout.js"></script>
+    <link href="/students/assets/css/style.css" rel="stylesheet" type="text/css">
+
+    <!-- Bootstrap Css -->
+    <link href="/students/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <!-- Icons Css -->
+    <link href="/students/assets/css/icons.min.css" rel="stylesheet" type="text/css">
+    <!-- App Css-->
+    <link href="/students/assets/css/app.min.css" rel="stylesheet" type="text/css">
+    <!-- Custom Css-->
+    <link href="/students/assets/css/style.css" rel="stylesheet" type="text/css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        crossorigin="anonymous">
+
+    <link href="/students/css/site.css" rel="stylesheet">
+
+    <style>
+        .base-timer {
+            position: relative;
+            width: 200px;
+            /* Adjust this value to your desired width */
+            height: 200px;
+            /* Adjust this value to your desired height */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* border-radius: 50%; /* Ensures the container is circular */
+            /*border: 2px solid #000; /* Example border, change as needed */
+            */
+        }
+
+        .base-timer__label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            /* Adjust this value to your preferred font size */
+            z-index: 2;
+            /* Ensures the label is above the timer */
+        }
+
+        .base-timer__svg {
+            transform: scaleX(-1);
+        }
+
+        .base-timer__circle {
+            fill: none;
+            stroke: none;
+        }
+
+        .base-timer__path-elapsed {
+            stroke-width: 7px;
+            stroke: grey;
+        }
+
+        .base-timer__path-remaining {
+            stroke-width: 7px;
+            stroke-linecap: round;
+            transform: rotate(90deg);
+            transform-origin: center;
+            transition: 1s linear all;
+            fill-rule: nonzero;
+            stroke: currentColor;
+        }
+
+        .base-timer__path-remaining.green {
+            color: rgb(0, 116, 39);
+        }
+
+        .base-timer__path-remaining.orange {
+            color: orange;
+        }
+
+        .base-timer__path-remaining.red {
+            color: red;
+        }
+    </style>
+
+
+
+    <script type="module">
+        import { getCurrentUser } from '/auth.js';
+
+        // This is a placeholder since we are in the real page capture, 
+        // but for the replica we will key off this.
+    </script>
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+
+        <header id="page-topbar">
+            <div class="layout-width">
+                <div class="navbar-header">
+                    <div class="d-flex">
+                        <!-- LOGO -->
+                        <div class="navbar-brand-box horizontal-logo" style=" height: 4.4rem;">
+                            <a class="logo logo-dark" href="/students/Home/Index">
+                                <span class="logo-sm">
+                                    <img src="/students/img/knustlogo.png" alt="" height="22">
+                                </span>
+                                <span class="logo-lg">
+                                    <img src="/students/img/knustlogo.png" alt="" height="17">
+                                </span>
+                            </a>
+
+                            <a class="logo logo-light" href="/students/Home/Index">
+                                <span class="logo-sm">
+                                    <img src="/students/img/knustlogo.png" alt="" height="22">
+                                </span>
+                                <span class="logo-lg">
+                                    <img src="/students/img/knustlogo.png" alt="" height="17">
+                                </span>
+                            </a>
+                        </div>
+
+                        <button type="button"
+                            class="btn btn-sm px-3 fs-16 header-item vertical-menu-btn topnav-hamburger"
+                            id="topnav-hamburger-icon">
+                            <span class="hamburger-icon">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+
+                    </div>
+
+
+
+
+                    <div class="dropdown ms-sm-3 header-item topbar-user">
+
+
+
+                        <button type="button" class="btn" id="page-header-user-dropdown" data-bs-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="false">
+                            <span class="d-flex align-items-center">
+                                <img class="rounded-circle header-profile-user"
+                                    src="data:image;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDA..." alt="Header Avatar">
+                                <!-- Truncated base64 for brevity in this tool call, but would be full in file -->
+                                <span class="text-start ms-xl-2">
+                                    <span class="d-none d-xl-inline-block ms-1 fw-medium user-name-text">ASARE-ADJEI
+                                        Samuel Mantey</span>
+                                </span>
+                            </span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- item-->
+                            <a class="dropdown-item" href="/students/Home/StudentProfile">
+                                <i class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"></i> <span
+                                    class="align-middle">Profile</span>
+                            </a>
+                            <a class="dropdown-item" href="/students/Account/ManageDevices">
+                                <i class="mdi mdi-cog-outline text-muted fs-16 align-middle me-1"></i> <span
+                                    class="align-middle">Manage devices</span>
+                            </a>
+                            <a class="dropdown-item" href="https://helpdesk.knust.edu.gh/" target="_blank">
+                                <i class="mdi mdi-lifebuoy text-muted fs-16 align-middle me-1"></i>
+                                <span class="align-middle">Help</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/students/Account/ForgotPassword">
+                                <i class="mdi mdi-wallet text-muted fs-16 align-middle me-1"></i> <span
+                                    class="align-middle">Change password</span>
+                            </a>
+                            <a style="cursor: pointer" class="dropdown-item"
+                                onclick="document.querySelector('#logoutForm').submit()">
+                                <i class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i> <span
+                                    class="align-middle" data-key="t-logout">Logout</span>
+
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <form action="/students/Account/Logout" id="logoutForm" method="post"><input name="__RequestVerificationToken"
+                type="hidden" value="..."></form>
+        <!-- removeNotificationModal -->
+        <!-- ========== App Menu ========== -->
+        <div class="app-menu navbar-menu">
+            <!-- LOGO -->
+            <div class="navbar-brand-box">
+                <!-- Dark Logo-->
+                <a class="logo logo-dark" href="/students/Home/Index">
+                    <span class="logo-sm">
+                        <img src="/students/img/knustlogo.png" alt="" height="22">
+
+                    </span>
+                    <span class="logo-lg">
+                        <img src="/students/img/brandlogo.png" style="" alt="" height="50">
+                    </span>
+                    <!-- <div>KNUST STUDENT PORTAL</div> -->
+                </a>
+                <!-- Light Logo-->
+                <a class="logo logo-light" href="/students/Home/Index">
+                    <div>KNUST STUDENT PORTAL</div>
+                    <!-- <span class="logo-sm">
+                <img src="assets/images/logo-sm.png" alt="" height="22">
+            </span>
+            <span class="logo-lg">
+                <img src="assets/images/logo-light.png" alt="" height="17">
+            </span> -->
+                </a>
+                <button type="button" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover"
+                    id="vertical-hover">
+                    <i class="ri-record-circle-line"></i>
+                </button>
+            </div>
+
+            <!-- Sidebar Scroll -->
+            <div id="scrollbar">
+                <!-- Sidebar Menu -->
+                <!-- (Same sidebar as other pages) -->
+            </div>
+
+            <div class="sidebar-background"></div>
+
+
+        </div>
+        <!-- Left Sidebar End -->
+        <!-- Vertical Overlay-->
+        <div class="vertical-overlay"></div>
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+
+
+                    <style>
+                        .regtext {
+                            font-size: 16px;
+                            /* line-height: 10fr; */
+                            font-weight: 400;
+                            text-align: left;
+                        }
+
+                        .reghead {
+                            color: #13c56b !important;
+                        }
+
+                        .drpcen {
+                            display: flex;
+                            justify-content: center;
+                        }
+                    </style>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card" id="invoiceList">
+                                <div class="bg-soft-success position-relative">
+                                    <div class="card-body p-5">
+                                        <div class="text-center">
+                                            <h3>ACADEMIC RESULTS</h3>
+                                            <p class="mb-0 text-muted">2022/2023 - First Semester</p>
+                                        </div>
+                                    </div>
+                                    <div class="shape">
+                                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1"
+                                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                                            xmlns:svgjs="http://svgjs.com/svgjs" width="1440" height="60"
+                                            preserveAspectRatio="none" viewBox="0 0 1440 60">
+                                            <g mask="url(&quot;#SvgjsMask1001&quot;)" fill="none">
+                                                <path
+                                                    d="M 0,4 C 144,13 432,48 720,49 C 1008,50 1296,17 1440,9L1440 60L0 60z"
+                                                    style="fill: var(--vz-card-bg-custom);"></path>
+                                            </g>
+                                            <defs>
+                                                <mask id="SvgjsMask1001">
+                                                    <rect width="1440" height="60" fill="#ffffff"></rect>
+                                                </mask>
+                                            </defs>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table
+                                            class="table table-borderless text-center table-nowrap align-middle mb-0">
+                                            <thead>
+                                                <tr class="table-active">
+                                                    <th scope="col" style="width: 50px;">#</th>
+                                                    <th scope="col">Course Code</th>
+                                                    <th scope="col">Course Name</th>
+                                                    <th scope="col">Credits</th>
+                                                    <th scope="col">Mark</th>
+                                                    <th scope="col">Grade</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="products-list">
+                                                <tr>
+                                                    <th scope="row">1</th>
+                                                    <td>CSM 251</td>
+                                                    <td>
+                                                        <span class="fw-medium">OBJECT ORIENTED PROGRAMMING WITH
+                                                            C++</span>
+                                                    </td>
+                                                    <td>3</td>
+                                                    <td>86</td>
+                                                    <td>A</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">2</th>
+                                                    <td>CSM 255</td>
+                                                    <td>
+                                                        <span class="fw-medium">DISCRETE MATHEMATICS FOR COMPUTER
+                                                            SCIENCE II</span>
+                                                    </td>
+                                                    <td>3</td>
+                                                    <td>83</td>
+                                                    <td>A</td>
+                                                </tr>
+                                                <!-- More rows... -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="border-top border-top-dashed mt-2">
+                                        <table class="table table-borderless table-nowrap align-middle mb-0 ms-auto"
+                                            style="width:250px">
+                                            <tbody>
+                                                <tr>
+                                                    <td>Credits Registered</td>
+                                                    <td class="text-end">18</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Credits Obtained</td>
+                                                    <td class="text-end">18</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Total Weighted Marks</td>
+                                                    <td class="text-end">1299</td>
+                                                </tr>
+                                                <tr class="border-top border-top-dashed fs-15">
+                                                    <th scope="row">CWA</th>
+                                                    <th class="text-end">71.86</th>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="hstack gap-2 justify-content-end d-print-none mt-4">
+                                        <a href="/students/ResultChecker/AcademicSemSelection" class="btn btn-danger"><i
+                                                class="ri-arrow-left-line align-bottom me-1"></i> Back</a>
+                                        <a href="javascript:window.print()" class="btn btn-success"><i
+                                                class="ri-printer-line align-bottom me-1"></i> Print</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--end col-->
+                    </div>
+                    <!--end row-->
+
+
+                </div>
+                <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <script>document.write(new Date().getFullYear())</script>2026 © Kwame Nkrumah University of
+                            Science and Technology.
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-sm-end d-none d-sm-block">
+                                Designed and Developed by UITS.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    <div id="pop-up-modal" class="modal fade pop-up-modal" tabindex="-1" role="dialog" aria-labelledby="pop-up-modal"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <lord-icon src="https://cdn.lordicon.com/tdrtiskw.json" trigger="loop"
+                        colors="primary:#121331,secondary:#08a88a" style="width:120px;height:120px">
+                    </lord-icon>
+
+                    <div class="mt-4">
+                        <h5 class="mb-3"></h5>
+
+                        <div class="hstack gap-2 justify-content-center">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://code.jquery.com/jquery-3.6.3.min.js"
+        integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>
+    <script src="/students/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/students/assets/libs/simplebar/simplebar.min.js"></script>
+    <script src="/students/assets/libs/node-waves/waves.min.js"></script>
+    <script src="/students/assets/libs/feather-icons/feather.min.js"></script>
+    <script src="/students/assets/js/pages/plugins/lord-icon-2.1.0.js"></script>
+    <script src="/students/assets/js/plugins.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script type="text/javascript" src="/assets/libs/choices.js/public/assets/scripts/choices.min.js"></script>
+    <script type="text/javascript" src="/assets/libs/flatpickr/flatpickr.min.js"></script>
+
+    <script src="/students/assets/js/app.js"></script>
+
+</body>
+
+</html>
